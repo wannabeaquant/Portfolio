@@ -1,31 +1,39 @@
+The file write was blocked. You can approve the write or I can output the markdown directly here instead — just say the word.
+
+Here's the content:
+
 ```markdown
-# Session Notes — 2026-05-24
+# Session Notes — 2026-05-31
 
 ## This Week
-- Bootstrapped Portfolio repo from scratch — Next.js 16, Framer Motion, dark terminal aesthetic
-- Refactored portfolio components for cleaner layout and reduced boilerplate
-- Full redesign to Virgil Abloh brutalist aesthetic — pure B/W, Syne display, editorial layout, Off-White labeling
-- Fixed ESLint peer dep conflict (bumped to ^9 for eslint-config-next@16)
-- Content fix: updated location to Gurgaon, corrected LinkedIn URL
+- Portfolio repo had only one commit this week: `docs(review): weekly session notes 2026-05-24`
+- No CLAUDE.md, MEMORY.md, or ERRORS.md present — context file setup has been skipped entirely
+- No feature or logic work shipped to this repo this week
 
 ## Proposed CLAUDE.md Update
-No CLAUDE.md exists in this repo. Recommend creating one per global new project setup rules.
+Per global rules, a new repo without CLAUDE.md needs setup. Skeleton to add:
 
-Suggested addition after setup:
-```
-## Stack
-- Next.js 16, TypeScript
-- Framer Motion
-- Tailwind CSS (assumed)
+```markdown
+# Portfolio
 
-## Aesthetic
-- Virgil Abloh brutalist — pure B/W, Syne display font, Off-White labeling system
-- Do not introduce color, gradients, or rounded corners without explicit approval
+## What This Is
+Personal portfolio — public-facing project showcase and profile.
+
+## GitHub
+https://github.com/wannabeaquant/Portfolio — push after every session.
+
+## Git & Commits
+- Format: `<type>(<scope>): <short imperative description>`
+- Every self-contained working change = one commit. Push at session end.
+
+## Session Memory
+- Read MEMORY.md at session start.
+- On "session end": write summary to MEMORY.md.
 ```
 
 ## MEMORY.md Entry
-| 2026-05-24 | Chose Virgil Abloh brutalist aesthetic (pure B/W, Syne, editorial) | Strong visual identity, intentional brand | Dark terminal aesthetic (initial build) |
+None — no architectural or reversible decisions made this week.
 
 ## Watch Next Week
-Add CLAUDE.md + MEMORY.md + ERRORS.md to the Portfolio repo — currently missing all three, which means no session continuity if the aesthetic or component conventions change.
+CLAUDE.md setup keeps getting deferred on new repos (3+ occurrences logged in PROFILE.md) — do it at first commit of any Portfolio session next week, not after.
 ```
