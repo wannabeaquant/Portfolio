@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export default function Cursor() {
+  const [fine, setFine] = useState(false);
+  useEffect(() => setFine(window.matchMedia("(hover: hover)").matches), []);
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
   const trailX = useMotionValue(-100);
@@ -62,6 +64,8 @@ export default function Cursor() {
       obs.disconnect();
     };
   }, [cursorX, cursorY, trailX, trailY]);
+
+  if (!fine) return null;
 
   return (
     <>

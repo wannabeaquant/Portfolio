@@ -10,8 +10,8 @@ const config: Config = {
       colors: {
         ink: "#0a0a0a",
         paper: "#efefef",
-        "paper-dim": "#aaaaaa",
-        "paper-muted": "#666666",
+        "paper-dim": "#b5b5b5",
+        "paper-muted": "#8a8a8a",
         rule: "#2a2a2a",
         "rule-bright": "#3a3a3a",
         "ink-soft": "#1a1a1a",

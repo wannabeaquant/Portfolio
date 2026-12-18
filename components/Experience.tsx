@@ -2,38 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-
-const experiences = [
-  {
-    company: "HIMITSU LAB LIMITED",
-    role: "Founding Engineer / AI Intern",
-    period: "Jun 2025 — Present",
-    location: "Remote / Yokohama, Japan",
-    tag: "FOUNDING MEMBER",
-    bullets: [
-      "Founding engineering member for SOMA Engine — production multi-agent AI across backend, frontend, and infrastructure.",
-      "Architected LLM workflows with persistent memory, tool use, retrieval, and workflow orchestration.",
-      "Built RAG pipelines using embeddings and Milvus; improved factual grounding in live use cases.",
-      "Built eval + testing loops for cognitive pipelines: retrieval quality, tool selection, regression detection.",
-      "Reduced serving latency by 40% and end-to-end task time by 50%+ via async, batching, caching.",
-    ],
-    stack: ["Multi-agent AI", "RAG", "Milvus", "FastAPI", "Async"],
-    primary: true,
-  },
-  {
-    company: "180 DEGREES CONSULTING, VIPS",
-    role: "Core Member — R&D Tech Team",
-    period: "2025 — Present",
-    location: "Gurgaon, India",
-    tag: "TECH TEAM",
-    bullets: [
-      "Built the full website for VIPS's 180 Degrees Consulting chapter.",
-      "Bridging consulting strategy with engineering execution in the R&D department.",
-    ],
-    stack: ["React", "Next.js", "Web Development"],
-    primary: false,
-  },
-];
+import { experience as experiences } from "@/lib/content";
 
 export default function Experience() {
   const ref = useRef<HTMLDivElement>(null);
@@ -53,7 +22,7 @@ export default function Experience() {
             <div className="label mb-3">&ldquo;EXPERIENCE&rdquo;</div>
             <h2 className="section-title text-paper">WHERE<br />I&apos;VE WORKED</h2>
           </motion.div>
-          <div className="index-num hidden lg:block">04</div>
+          <div className="index-num hidden lg:block">05</div>
         </div>
 
         {/* Entries */}
@@ -120,9 +89,9 @@ export default function Experience() {
           <div className="lg:col-span-2 flex items-start justify-between">
             <div>
               <div className="font-display font-semibold text-paper text-2xl mb-2">
-                B.Tech — Artificial Intelligence & Machine Learning
+                B.Tech, Artificial Intelligence and Machine Learning
               </div>
-              <div className="label">UNDERGRADUATE · CLASS OF 2028</div>
+              <div className="label">UNDERGRADUATE, CLASS OF 2028, THIRD YEAR</div>
             </div>
             <div className="text-right">
               <div className="font-display font-extrabold text-paper text-6xl leading-none tracking-tight">8.69</div>

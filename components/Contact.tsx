@@ -7,6 +7,7 @@ const links = [
   { label: "EMAIL", value: "atharvasingh0405@gmail.com", href: "mailto:atharvasingh0405@gmail.com" },
   { label: "GITHUB", value: "github.com/wannabeaquant", href: "https://github.com/wannabeaquant" },
   { label: "LINKEDIN", value: "linkedin.com/in/atharva-singh-", href: "https://www.linkedin.com/in/atharva-singh-/" },
+  { label: "APERTURE STUDIO", value: "aperturecm.in", href: "https://aperturecm.in" },
 ];
 
 export default function Contact() {
@@ -34,7 +35,7 @@ export default function Contact() {
             <div className="label mb-3">&ldquo;CONTACT&rdquo;</div>
             <h2 className="section-title text-paper">LET&apos;S<br />TALK</h2>
           </motion.div>
-          <div className="index-num hidden lg:block">07</div>
+          <div className="index-num hidden lg:block">08</div>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-20">
@@ -46,7 +47,7 @@ export default function Contact() {
               transition={{ delay: 0.2 }}
               className="text-paper text-2xl font-light leading-relaxed mb-8 max-w-sm"
             >
-              Open to internships, founding-engineer roles, research, and interesting problems.
+              I am open to internships, founding-engineer roles and research. Aperture takes client projects: aperturecm.in.
             </motion.p>
 
             <motion.button
@@ -102,8 +103,8 @@ export default function Contact() {
           className="mt-24 pt-8 border-t border-rule flex flex-wrap items-center justify-between gap-4"
         >
           <div className="label">© 2026 ATHARVA SINGH</div>
-          <div className="label">GURGAON, INDIA · WANNABEAQUANT</div>
-          <div className="label">BUILT WITH NEXT.JS · FRAMER MOTION</div>
+          <div className="label">GURGAON, INDIA</div>
+          <div className="label">NEXT.JS AND FRAMER MOTION</div>
         </motion.div>
       </div>
     </section>

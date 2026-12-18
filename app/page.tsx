@@ -3,6 +3,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Method from "@/components/Method";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Achievements from "@/components/Achievements";
@@ -15,6 +16,7 @@ export default function Home() {
       <Nav />
       <Hero />
       <About />
+      <Method />
       <Projects />
       <Experience />
       <Achievements />

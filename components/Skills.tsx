@@ -2,25 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-
-const groups = [
-  {
-    label: "\"LANGUAGES\"",
-    skills: ["Python", "TypeScript", "JavaScript", "C", "C++", "SQL"],
-  },
-  {
-    label: "\"AI / ML\"",
-    skills: ["LLM Applications", "Agentic AI", "RAG", "Embeddings", "Prompt Engineering", "Eval Pipelines", "PyTorch", "Transformers"],
-  },
-  {
-    label: "\"BACKEND / FRONTEND\"",
-    skills: ["FastAPI", "React", "Next.js", "REST APIs", "WebSockets", "Tailwind CSS"],
-  },
-  {
-    label: "\"SYSTEMS / TOOLS\"",
-    skills: ["Milvus", "Vector Databases", "Docker", "Git", "Playwright", "OpenAI API", "Regression Testing", "Caching", "Batching"],
-  },
-];
+import { skills as groups } from "@/lib/content";
 
 export default function Skills() {
   const ref = useRef<HTMLDivElement>(null);
@@ -40,7 +22,7 @@ export default function Skills() {
             <div className="label mb-3">&ldquo;SKILLS&rdquo;</div>
             <h2 className="section-title text-paper">WHAT<br />I USE</h2>
           </motion.div>
-          <div className="index-num hidden lg:block">06</div>
+          <div className="index-num hidden lg:block">07</div>
         </div>
 
         {/* Skill grid */}
@@ -53,7 +35,7 @@ export default function Skills() {
               transition={{ delay: gi * 0.1 + 0.2 }}
               className="border-t border-rule py-8 grid md:grid-cols-4 gap-8 items-start"
             >
-              <div className="label">{g.label}</div>
+              <div className="label">&ldquo;{g.label}&rdquo;</div>
               <div className="md:col-span-3 flex flex-wrap gap-2">
                 {g.skills.map((s, si) => (
                   <motion.span
@@ -81,7 +63,7 @@ export default function Skills() {
           >
             <div className="label">&ldquo;EXPLORING&rdquo;</div>
             <div className="md:col-span-3 flex flex-wrap gap-2">
-              {["On-chain AI agents", "Conviction scoring", "Prediction markets", "Multi-modal RAG"].map((s, si, arr) => (
+              {["Voice agent latency", "On-chain agent payments", "Prediction markets", "Agent evals"].map((s, si, arr) => (
                 <span key={s} className="font-display font-semibold text-paper-muted text-lg cursor-default">
                   {s}
                   {si < arr.length - 1 && <span className="text-rule mx-2 font-light">/</span>}

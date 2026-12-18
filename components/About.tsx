@@ -2,13 +2,18 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import SectionHead from "./SectionHead";
+import { commitsByHour } from "@/lib/content";
 
 const stats = [
-  { value: "8.69", label: "CGPA", sub: "B.TECH AI/ML · VIPS" },
-  { value: "−40%", label: "LATENCY", sub: "SERVING TIME @ HIMITSU" },
-  { value: "1500+", label: "TEAMS", sub: "CODEX 2.0 — 1ST PLACE" },
-  { value: "5+", label: "FINALS", sub: "NATIONAL HACKATHONS" },
+  { value: "8.69", label: "CGPA", sub: "B.TECH AI/ML, VIPS" },
+  { value: "−40%", label: "LATENCY", sub: "SERVING TIME AT HIMITSU" },
+  { value: "1500+", label: "TEAMS", sub: "CODEX 2.0, 1ST PLACE" },
+  { value: "27", label: "PROJECTS", sub: "BUILT SINCE 2024" },
 ];
+
+const max = Math.max(...commitsByHour);
+const late = (h: number) => h >= 16 || h <= 2;
 
 export default function About() {
   const ref = useRef<HTMLDivElement>(null);
@@ -17,23 +22,9 @@ export default function About() {
   return (
     <section id="about" ref={ref} className="border-t border-rule px-8 lg:px-16 py-28">
       <div className="max-w-7xl mx-auto">
+        <SectionHead label="ABOUT" title={<>WHO<br />I AM</>} index="02" inView={inView} />
 
-        {/* Header row */}
-        <div className="flex items-start justify-between mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="label mb-3">&ldquo;ABOUT&rdquo;</div>
-            <h2 className="section-title text-paper">WHO<br />I AM</h2>
-          </motion.div>
-          <div className="index-num hidden lg:block">02</div>
-        </div>
-
-        {/* Content grid */}
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
-
           {/* Left: bio */}
           <div>
             <motion.p
@@ -41,21 +32,27 @@ export default function About() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.1, duration: 0.6 }}
               className="text-paper text-xl lg:text-2xl font-light leading-relaxed mb-6"
-              style={{ fontFamily: "'Inter', sans-serif" }}
             >
-              Sophomore studying AI & ML at VIPS, Gurgaon. Founding engineering member at Himitsu Lab — building SOMA Engine.
+              I&apos;m a third-year AI and ML student at VIPS, a founding engineer at Himitsu Lab, and a co-founder of Aperture Studio.
             </motion.p>
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.2, duration: 0.6 }}
+              className="text-paper-muted text-base font-light leading-relaxed mb-5"
+            >
+              At Himitsu I lead an enterprise platform that turns job briefs into certified AI workers, and a trading-research terminal. At Aperture I build voice agents, workflow software and calling platforms for clients, including one built for a 700-person BPO.
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.25, duration: 0.6 }}
               className="text-paper-muted text-base font-light leading-relaxed mb-10"
             >
-              Production multi-agent systems with LLM workflows, RAG pipelines, persistent memory, and tool orchestration. I build systems that reason and act reliably — not just demo.
+              Most of my work is about the part after the demo: what an agent is allowed to do, how you know it did it, and what each run costs.
             </motion.p>
 
-            {/* Identity block */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
@@ -64,8 +61,8 @@ export default function About() {
             >
               {[
                 ["HANDLE", "wannabeaquant"],
-                ["FOCUS", "Agentic AI · LLMs · Quant Systems"],
-                ["EMPLOYER", "Himitsu Lab Limited — Yokohama, Japan"],
+                ["FOCUS", "Agents, voice, workflow systems"],
+                ["NOW", "Himitsu Lab (Yokohama) and Aperture Studio (Gurgaon)"],
                 ["STATUS", "Open to opportunities"],
               ].map(([key, val], i) => (
                 <div
@@ -80,14 +77,14 @@ export default function About() {
           </div>
 
           {/* Right: stats */}
-          <div className="grid grid-cols-2 gap-px bg-rule">
+          <div className="grid grid-cols-2 gap-px bg-rule self-start">
             {stats.map((s, i) => (
               <motion.div
                 key={s.label}
                 initial={{ opacity: 0 }}
                 animate={inView ? { opacity: 1 } : {}}
                 transition={{ delay: 0.1 * i + 0.3 }}
-                className="bg-ink p-7 flex flex-col justify-between group hover:bg-ink-soft transition-colors duration-200"
+                className="bg-ink p-7 flex flex-col justify-between hover:bg-ink-soft transition-colors duration-200"
                 data-hover
               >
                 <div className="font-display font-extrabold text-5xl text-paper leading-none tracking-tight mb-4">
@@ -100,20 +97,40 @@ export default function About() {
               </motion.div>
             ))}
 
-            {/* INSPIRE span */}
+            {/* Commit hours */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
               transition={{ delay: 0.55 }}
-              className="col-span-2 bg-ink border-t border-rule p-7"
-              data-hover
+              className="col-span-2 bg-ink p-7"
             >
-              <div className="label mb-2">&ldquo;GOVERNMENT RECOGNITION&rdquo;</div>
+              <div className="label mb-2">&ldquo;WHEN I COMMIT&rdquo;</div>
               <div className="font-display font-bold text-paper text-xl mb-1">
-                INSPIRE MANAK AWARDEE
+                1,314 COMMITS SINCE JUN 2025
               </div>
-              <div className="text-paper-muted text-sm font-light">
-                Dept of Science & Technology, Government of India · Co-Inventor, Indian Patent Filed
+              <div className="text-paper-muted text-sm font-light mb-6">
+                60% land between 4 pm and 3 am IST. Repositories that scheduled agents write to are excluded.
+              </div>
+              <div
+                className="flex items-end gap-[3px] h-24"
+                role="img"
+                aria-label="Bar chart of commits by hour of day in IST. Activity is highest from 4 pm to 3 am."
+              >
+                {commitsByHour.map((n, h) => (
+                  <div
+                    key={h}
+                    className={late(h) ? "bg-paper flex-1" : "bg-rule-bright flex-1"}
+                    style={{ height: `${Math.max(4, (n / max) * 100)}%` }}
+                    title={`${String(h).padStart(2, "0")}:00, ${n} commits`}
+                  />
+                ))}
+              </div>
+              <div className="flex justify-between mt-2 label">
+                <span>00</span>
+                <span>06</span>
+                <span>12</span>
+                <span>18</span>
+                <span>23</span>
               </div>
             </motion.div>
           </div>

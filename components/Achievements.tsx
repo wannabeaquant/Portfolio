@@ -2,30 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-
-const wins = [
-  { rank: "1ST", event: "CODEX 2.0", detail: "1st in problem track", scale: "1500+ registrations" },
-  { rank: "2ND", event: "NEXIFY'25", detail: "2nd nationally", scale: "300+ teams" },
-  { rank: "TOP 10", event: "ALGOVERSE'25", detail: "Top 10 national finish", scale: "1500+ teams" },
-];
-
-const honors = [
-  {
-    label: "\"GOVERNMENT RECOGNITION\"",
-    title: "INSPIRE MANAK AWARDEE",
-    body: "Recognized by the Department of Science & Technology, Government of India for innovation and scientific aptitude. One of the most prestigious student science honors in India.",
-  },
-  {
-    label: "\"INTELLECTUAL PROPERTY\"",
-    title: "CO-INVENTOR, INDIAN PATENT FILED",
-    body: "Filed a patent with the Indian Patent Office. Co-inventor on a technology with formal IP protection under the Government of India.",
-  },
-  {
-    label: "\"CONSISTENCY\"",
-    title: "FINALIST — 5+ NATIONAL HACKATHONS",
-    body: "Consistent top finishes across EY Techathon, HackRX 6.0, Hackhazards, IGDTUW, and others. Not a one-hit wonder.",
-  },
-];
+import { wins, honors as honorsData } from "@/lib/content";
 
 export default function Achievements() {
   const ref = useRef<HTMLDivElement>(null);
@@ -45,7 +22,7 @@ export default function Achievements() {
             <div className="label mb-3">&ldquo;ACHIEVEMENTS&rdquo;</div>
             <h2 className="section-title text-paper">WHAT<br />I&apos;VE WON</h2>
           </motion.div>
-          <div className="index-num hidden lg:block">05</div>
+          <div className="index-num hidden lg:block">06</div>
         </div>
 
         {/* Hackathon wins — big row */}
@@ -72,7 +49,7 @@ export default function Achievements() {
 
         {/* Honors */}
         <div className="grid md:grid-cols-3 gap-px bg-rule">
-          {honors.map((h, i) => (
+          {honorsData.map((h, i) => (
             <motion.div
               key={h.title}
               initial={{ opacity: 0, y: 16 }}
@@ -81,7 +58,7 @@ export default function Achievements() {
               className="bg-ink p-8 hover:bg-ink-soft transition-colors"
               data-hover
             >
-              <div className="label mb-4">{h.label}</div>
+              <div className="label mb-4">&ldquo;{h.label}&rdquo;</div>
               <div className="font-display font-bold text-paper text-base mb-3 leading-tight">
                 {h.title}
               </div>

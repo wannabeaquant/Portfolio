@@ -2,159 +2,97 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import SectionHead from "./SectionHead";
+import Reel from "./Reel";
+import { features, projects, groupLabel, type Group, type Project } from "@/lib/content";
 
-type Project = {
-  name: string;
-  tagline: string;
-  description: string;
-  stack: string[];
-  link?: string;
-  year: string;
-  badge?: string;
-};
+function Feature({ f, wide }: { f: (typeof features)[number]; wide: boolean }) {
+  return (
+    <article
+      className={`bg-ink flex flex-col ${wide ? "md:col-span-2" : ""}`}
+      aria-labelledby={`f-${f.id}`}
+    >
+      {f.media && <Reel {...f.media} />}
+      <div className={`p-6 lg:p-8 flex-1 flex flex-col ${wide && !f.media ? "lg:grid lg:grid-cols-12 lg:gap-10" : ""}`}>
+        <div className={wide && !f.media ? "lg:col-span-4" : ""}>
+          <div className="flex items-center justify-between gap-4 mb-4">
+            <span className="label">&ldquo;{f.label}&rdquo;</span>
+            <span className="label">{f.year}</span>
+          </div>
+          <h3
+            id={`f-${f.id}`}
+            className="font-display font-extrabold text-paper text-3xl lg:text-4xl leading-none tracking-tight mb-5"
+          >
+            {f.title}
+          </h3>
+          <div className="flex flex-wrap gap-2 mb-6 lg:mb-0">
+            <span className="vt text-paper border border-rule px-2 py-1 text-[0.55rem]">
+              &ldquo;{f.status}&rdquo;
+            </span>
+            {f.facts.map((x) => (
+              <span key={x} className="label border border-rule px-2 py-1 text-[0.55rem]">
+                {x}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className={wide && !f.media ? "lg:col-span-8" : ""}>
+          <div className="space-y-4 mb-6">
+            {f.body.map((b, i) => (
+              <p
+                key={i}
+                className={`font-light leading-relaxed ${
+                  i === 0 ? "text-paper-dim text-base" : "text-paper-muted text-sm"
+                }`}
+              >
+                {b}
+              </p>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            {f.stack.map((s) => (
+              <span key={s} className="label">
+                {s}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
 
-const projects: Project[] = [
-  {
-    name: "AXIOM",
-    tagline: "Developer-native agent kit system",
-    description: "Local-first SDK for installable AI agent kits. Own the files, customize prompts and schemas, run with your own model key. Flagship: release-readiness with dashboard, CLI, and replay.",
-    stack: ["TypeScript", "Turborepo", "Claude API", "Next.js"],
-    year: "2025",
-  },
-  {
-    name: "DEGENAI",
-    tagline: "Autonomous trading agent on Base",
-    description: "LLM-driven on-chain trading agent with persistent memory, conviction scoring, and explainable decision-making. Dry-run testing to minimize API spend.",
-    stack: ["TypeScript", "LLMs", "Base Chain", "On-chain Execution"],
-    link: "https://github.com/wannabeaquant/DegenAI",
-    year: "2026",
-  },
-  {
-    name: "CIVITAS",
-    tagline: "OSINT monitoring & risk analysis platform",
-    description: "Operator-facing FastAPI platform for multi-source OSINT ingestion, incident triage, verification, alerting, and predictive risk analysis.",
-    stack: ["FastAPI", "Python", "SQLite", "REST APIs"],
-    link: "https://github.com/wannabeaquant/CIVITAS",
-    year: "2026",
-  },
-  {
-    name: "FINSIGHT",
-    tagline: "AI financial analysis platform",
-    description: "LLM-powered platform for financial report analysis using structured prompting, retrieval, and context grounding to generate interpretable company insights.",
-    stack: ["Python", "LLMs", "RAG", "FastAPI"],
-    link: "https://github.com/wannabeaquant/FinSight_backend",
-    year: "2025",
-    badge: "2ND / 300+ TEAMS",
-  },
-  {
-    name: "ATLAS-V2",
-    tagline: "Deterministic paper trading scaffold",
-    description: "Production paper trading engine with deterministic execution, strategy backtesting, and live alpha strategy infrastructure.",
-    stack: ["Python", "Quant", "Trading"],
-    link: "https://github.com/wannabeaquant/ATLAS-v2",
-    year: "2025",
-  },
-  {
-    name: "GHOSTLAN",
-    tagline: "Digital twin for eSports anti-cheat testing",
-    description: "Simulation platform for offline eSports anti-cheat testing powered by Duality AI. Pre-tournament validation with AI agents exhibiting normal and cheat-prone behaviors.",
-    stack: ["Python", "Duality AI", "FastAPI", "WebSockets"],
-    link: "https://github.com/wannabeaquant/GhostLAN",
-    year: "2025",
-  },
-  {
-    name: "MEDUSA",
-    tagline: "AI makeup guidance from a selfie",
-    description: "Reads face geometry and skin tone from user selfies, generates personalized step-by-step makeup tutorials with visual overlays painted onto the user's own photo.",
-    stack: ["Claude API", "Computer Vision", "FastAPI", "React"],
-    year: "2025",
-  },
-  {
-    name: "POLYMARKET-BOT",
-    tagline: "Live alpha strategies on prediction markets",
-    description: "Autonomous prediction market trading bot with live alpha strategy execution on Polymarket. Built on ATLAS-v2 scaffold.",
-    stack: ["Python", "Polymarket API", "Trading"],
-    link: "https://github.com/wannabeaquant/Polymarket-Bot",
-    year: "2025",
-  },
-  {
-    name: "DHARA",
-    tagline: "Smart crowd management — Kumbh Mela",
-    description: "FastAPI-based intelligent crowd management and navigation for large-scale religious gatherings. Real-time coordination for 75M+ pilgrims.",
-    stack: ["FastAPI", "Python", "TypeScript", "GIS"],
-    link: "https://github.com/wannabeaquant/DHARA",
-    year: "2025",
-  },
-  {
-    name: "APERTURE",
-    tagline: "B2B lead pipeline intelligence",
-    description: "Automated B2B lead sourcing and enrichment pipeline. Scrapes, scores, and enriches leads with intelligent filtering for high-intent prospects.",
-    stack: ["Python", "Playwright", "LLMs"],
-    link: "https://github.com/wannabeaquant/Aperture",
-    year: "2026",
-  },
-  {
-    name: "NOESIS",
-    tagline: "NLP-powered knowledge platform",
-    description: "Knowledge extraction and synthesis platform with semantic search, document understanding, and intelligent summarization.",
-    stack: ["JavaScript", "Python", "NLP", "Transformers"],
-    link: "https://github.com/wannabeaquant/NOESIS_",
-    year: "2025",
-  },
-  {
-    name: "BLISS",
-    tagline: "Gamified crypto trading app",
-    description: "Mobile-first gamified crypto trading platform combining on-chain mechanics with game theory.",
-    stack: ["React Native", "TypeScript", "Web3", "Solidity"],
-    year: "2026",
-  },
+const filters: { key: "all" | Group; label: string }[] = [
+  { key: "all", label: "ALL" },
+  { key: "himitsu", label: groupLabel.himitsu },
+  { key: "aperture", label: groupLabel.aperture },
+  { key: "personal", label: groupLabel.personal },
 ];
 
 function ProjectRow({ project, index }: { project: Project; index: number }) {
-  const [hovered, setHovered] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.04, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className={`border-b border-rule transition-colors duration-150 ${hovered ? "bg-ink-soft" : ""}`}
-      data-hover
-    >
-      <div className="grid grid-cols-12 gap-4 py-5 px-0 items-start">
-        {/* Index */}
+    <div className="border-b border-rule hover:bg-ink-soft transition-colors duration-150" data-hover>
+      <div className="grid grid-cols-12 gap-4 py-5 items-start">
         <div className="col-span-1 hidden md:block">
           <span className="label">{String(index + 1).padStart(2, "0")}</span>
         </div>
 
-        {/* Name + tagline */}
         <div className="col-span-12 md:col-span-4">
-          <div className="flex items-center gap-3 mb-1">
-            <span className="font-display font-bold text-paper text-lg tracking-tight">
-              {project.name}
-            </span>
+          <div className="flex flex-wrap items-center gap-3 mb-1">
+            <span className="font-display font-bold text-paper text-lg tracking-tight">{project.name}</span>
             {project.badge && (
               <span className="vt text-paper border border-rule px-2 py-0.5 text-[0.55rem]">
                 &ldquo;{project.badge}&rdquo;
               </span>
             )}
           </div>
-          <div className="label">{project.tagline}</div>
+          <div className="label">{groupLabel[project.group]} / {project.status}</div>
         </div>
 
-        {/* Description */}
         <div className="col-span-12 md:col-span-4">
-          <p className="text-paper-muted text-sm font-light leading-relaxed">
-            {project.description}
-          </p>
+          <p className="text-paper-muted text-sm font-light leading-relaxed">{project.line}</p>
         </div>
 
-        {/* Stack + link */}
         <div className="col-span-12 md:col-span-2 flex flex-col items-start gap-2">
           <div className="flex flex-wrap gap-1">
             {project.stack.slice(0, 3).map((s) => (
@@ -163,9 +101,9 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
               </span>
             ))}
           </div>
-          {project.link && (
+          {project.href && (
             <a
-              href={project.link}
+              href={project.href}
               target="_blank"
               rel="noopener noreferrer"
               className="label hover:text-paper transition-colors duration-150 underline underline-offset-2"
@@ -175,51 +113,71 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           )}
         </div>
 
-        {/* Year */}
         <div className="col-span-1 hidden md:flex justify-end">
           <span className="label">{project.year}</span>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 export default function Projects() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [filter, setFilter] = useState<"all" | Group>("all");
+
+  const shown = projects.filter((p) => filter === "all" || p.group === filter);
+  const rows = features.length;
 
   return (
     <section id="projects" ref={ref} className="border-t border-rule px-8 lg:px-16 py-28">
       <div className="max-w-7xl mx-auto">
+        <SectionHead label="PROJECTS" title={<>BUILT<br />THINGS</>} index="04" inView={inView} />
 
-        {/* Header */}
-        <div className="flex items-start justify-between mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="label mb-3">&ldquo;PROJECTS&rdquo;</div>
-            <h2 className="section-title text-paper">BUILT<br />THINGS</h2>
-          </motion.div>
-          <div className="index-num hidden lg:block">03</div>
+        <div className="flex items-baseline justify-between mb-4">
+          <div className="label">&ldquo;SELECTED&rdquo;</div>
+          <div className="label">HOVER A CLIP FOR COLOUR</div>
         </div>
 
-        {/* Column headers */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.2 }}
-          className="grid grid-cols-12 gap-4 border-b border-rule pb-3 mb-0 hidden md:grid"
-        >
+        <div className="grid md:grid-cols-2 gap-px bg-rule border border-rule mb-28">
+          {features.map((f, i) => (
+            <Feature key={f.id} f={f} wide={!f.media && (i === rows - 1 || i === rows - 2)} />
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-6">
+          <div>
+            <div className="label mb-3">&ldquo;INDEX&rdquo;</div>
+            <h3 className="font-display font-extrabold text-paper text-3xl lg:text-4xl tracking-tight leading-none">
+              ALL {projects.length} PROJECTS
+            </h3>
+          </div>
+          <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
+            {filters.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                onClick={() => setFilter(f.key)}
+                aria-pressed={filter === f.key}
+                className={`vt px-4 py-2 border ${
+                  filter === f.key ? "bg-paper text-ink border-paper font-bold" : "text-paper border-rule invert-hover"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="hidden md:grid grid-cols-12 gap-4 border-b border-rule pb-3">
           <div className="col-span-1" />
           <div className="col-span-4 label">PROJECT</div>
           <div className="col-span-4 label">DESCRIPTION</div>
           <div className="col-span-2 label">STACK</div>
           <div className="col-span-1 label text-right">YEAR</div>
-        </motion.div>
+        </div>
 
-        {projects.map((p, i) => (
+        {shown.map((p, i) => (
           <ProjectRow key={p.name} project={p} index={i} />
         ))}
       </div>

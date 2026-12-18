@@ -43,7 +43,7 @@ body {
   font-size: 0.6rem;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: #666;
+  color: #8a8a8a;
 }
 
 /* Thick rule */
@@ -86,4 +86,28 @@ body {
   font-size: clamp(2.5rem, 5vw, 4rem);
   letter-spacing: -0.03em;
   line-height: 1;
+}
+
+/* Keyboard focus and reduced motion */
+:focus-visible {
+  outline: 1px solid #efefef;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+/* Evidence figure: stays black and white until hovered */
+.evidence img {
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.4s ease;
+}
+.evidence:hover img {
+  filter: none;
+}
+
+/* Hero name: sized to fit phones, original size from 1024px up */
+.hero-name { font-size: clamp(3rem, 14vw, 18rem); }
+@media (min-width: 1024px) {
+  .hero-name { font-size: clamp(5rem, 18vw, 18rem); }
 }
