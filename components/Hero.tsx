@@ -87,7 +87,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.9, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 max-w-2xl text-paper text-xl lg:text-2xl font-light leading-snug"
+          className="mt-8 max-w-2xl text-paper text-xl lg:text-2xl font-normal leading-snug"
         >
           I build AI agents that run in production: a certification pipeline at Himitsu Lab, and calling, voice and workflow systems for clients at Aperture.
         </motion.p>

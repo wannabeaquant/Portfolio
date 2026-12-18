@@ -41,8 +41,8 @@ export default function Experience() {
                 <div className="font-display font-bold text-paper text-xl mb-1 leading-tight">
                   {exp.company}
                 </div>
-                <div className="text-paper-muted text-sm mb-3">{exp.location}</div>
-                <div className="vt border border-rule inline-block px-2 py-1 text-paper-muted text-[0.55rem]">
+                <div className="text-paper-dim text-[0.95rem] mb-3">{exp.location}</div>
+                <div className="vt border border-rule inline-block px-2 py-1 text-paper-muted">
                   &ldquo;{exp.tag}&rdquo;
                 </div>
               </div>
@@ -52,9 +52,9 @@ export default function Experience() {
                 <div className="font-display font-semibold text-paper text-2xl mb-5">
                   {exp.role}
                 </div>
-                <ul className="space-y-2 mb-6">
+                <ul className="space-y-3 mb-6 max-w-[70ch]">
                   {exp.bullets.map((b, j) => (
-                    <li key={j} className="flex gap-4 text-paper-muted text-sm font-light leading-relaxed">
+                    <li key={j} className="flex gap-4 text-paper-dim text-[0.98rem] font-normal leading-[1.65]">
                       <span className="text-paper-muted shrink-0 mt-0.5 font-mono text-xs">→</span>
                       {b}
                     </li>
@@ -62,7 +62,7 @@ export default function Experience() {
                 </ul>
                 <div className="flex flex-wrap gap-2">
                   {exp.stack.map((s) => (
-                    <span key={s} className="label border border-rule px-2 py-1 text-[0.55rem]">
+                    <span key={s} className="label border border-rule px-2 py-1">
                       {s}
                     </span>
                   ))}
@@ -84,7 +84,7 @@ export default function Experience() {
             <div className="font-display font-bold text-paper text-xl leading-tight">
               VIVEKANANDA INSTITUTE OF PROFESSIONAL STUDIES
             </div>
-            <div className="text-paper-muted text-sm mt-1">Gurgaon, India</div>
+            <div className="text-paper-dim text-[0.95rem] mt-1">Gurgaon, India</div>
           </div>
           <div className="lg:col-span-2 flex items-start justify-between">
             <div>

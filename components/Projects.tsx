@@ -25,12 +25,12 @@ function Feature({ f, wide }: { f: (typeof features)[number]; wide: boolean }) {
           >
             {f.title}
           </h3>
-          <div className="flex flex-wrap gap-2 mb-6 lg:mb-0">
-            <span className="vt text-paper border border-rule px-2 py-1 text-[0.55rem]">
+          <div className={`flex flex-wrap gap-2 mb-6 ${wide && !f.media ? "lg:mb-0" : ""}`}>
+            <span className="vt text-paper border border-rule px-2 py-1">
               &ldquo;{f.status}&rdquo;
             </span>
             {f.facts.map((x) => (
-              <span key={x} className="label border border-rule px-2 py-1 text-[0.55rem]">
+              <span key={x} className="label border border-rule px-2 py-1">
                 {x}
               </span>
             ))}
@@ -41,8 +41,8 @@ function Feature({ f, wide }: { f: (typeof features)[number]; wide: boolean }) {
             {f.body.map((b, i) => (
               <p
                 key={i}
-                className={`font-light leading-relaxed ${
-                  i === 0 ? "text-paper-dim text-base" : "text-paper-muted text-sm"
+                className={`font-normal ${
+                  i === 0 ? "text-paper text-[1.05rem] leading-[1.65]" : "text-paper-dim text-[0.98rem] leading-[1.65]"
                 }`}
               >
                 {b}
@@ -81,7 +81,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           <div className="flex flex-wrap items-center gap-3 mb-1">
             <span className="font-display font-bold text-paper text-lg tracking-tight">{project.name}</span>
             {project.badge && (
-              <span className="vt text-paper border border-rule px-2 py-0.5 text-[0.55rem]">
+              <span className="vt text-paper border border-rule px-2 py-0.5">
                 &ldquo;{project.badge}&rdquo;
               </span>
             )}
@@ -90,13 +90,13 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
         </div>
 
         <div className="col-span-12 md:col-span-4">
-          <p className="text-paper-muted text-sm font-light leading-relaxed">{project.line}</p>
+          <p className="text-paper-dim text-[0.95rem] font-normal leading-[1.6]">{project.line}</p>
         </div>
 
         <div className="col-span-12 md:col-span-2 flex flex-col items-start gap-2">
           <div className="flex flex-wrap gap-1">
             {project.stack.slice(0, 3).map((s) => (
-              <span key={s} className="label border border-rule px-2 py-0.5 text-[0.55rem]">
+              <span key={s} className="label border border-rule px-2 py-0.5">
                 {s}
               </span>
             ))}

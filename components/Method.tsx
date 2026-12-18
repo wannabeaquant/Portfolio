@@ -34,11 +34,11 @@ export default function Method() {
                 </h3>
               </div>
               <div className="lg:col-span-5">
-                <p className="text-paper-muted text-base font-light leading-relaxed">{p.body}</p>
+                <p className="text-paper-dim text-[1.02rem] font-normal leading-[1.7]">{p.body}</p>
               </div>
               <div className="lg:col-span-2 lg:text-right">
                 <div className="label mb-1">SEEN IN</div>
-                <div className="text-paper-dim text-sm font-mono leading-relaxed">{p.see}</div>
+                <div className="text-paper-dim text-[0.88rem] font-mono leading-relaxed">{p.see}</div>
               </div>
             </motion.div>
           ))}

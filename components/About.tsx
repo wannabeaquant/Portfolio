@@ -31,7 +31,7 @@ export default function About() {
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.1, duration: 0.6 }}
-              className="text-paper text-xl lg:text-2xl font-light leading-relaxed mb-6"
+              className="text-paper text-xl lg:text-2xl font-normal leading-relaxed mb-6"
             >
               I&apos;m a third-year AI and ML student at VIPS, an AI engineer at Himitsu Lab, and a co-founder of Aperture Studio.
             </motion.p>
@@ -40,7 +40,7 @@ export default function About() {
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="text-paper-muted text-base font-light leading-relaxed mb-5"
+              className="text-paper-dim text-[1.05rem] font-normal leading-[1.7] mb-5"
             >
               At Himitsu I lead an enterprise platform that turns job briefs into certified AI workers, and a trading-research terminal. At Aperture I build voice agents, workflow software and calling platforms for clients, including one built for a 700-person BPO.
             </motion.p>
@@ -48,7 +48,7 @@ export default function About() {
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.25, duration: 0.6 }}
-              className="text-paper-muted text-base font-light leading-relaxed mb-10"
+              className="text-paper-dim text-[1.05rem] font-normal leading-[1.7] mb-10"
             >
               Most of my work is about the part after the demo: what an agent is allowed to do, how you know it did it, and what each run costs.
             </motion.p>
@@ -70,7 +70,7 @@ export default function About() {
                   className={`flex items-start gap-6 px-5 py-3 ${i < 3 ? "border-b border-rule" : ""}`}
                 >
                   <span className="label w-20 shrink-0 pt-0.5">{key}</span>
-                  <span className="text-paper-dim text-sm font-mono">{val}</span>
+                  <span className="text-paper text-[0.88rem] font-mono">{val}</span>
                 </div>
               ))}
             </motion.div>
@@ -108,7 +108,7 @@ export default function About() {
               <div className="font-display font-bold text-paper text-xl mb-1">
                 1,314 COMMITS SINCE JUN 2025
               </div>
-              <div className="text-paper-muted text-sm font-light mb-6">
+              <div className="text-paper-dim text-[0.95rem] font-normal leading-relaxed mb-6">
                 60% land between 4 pm and 3 am IST. Repositories that scheduled agents write to are excluded.
               </div>
               <div

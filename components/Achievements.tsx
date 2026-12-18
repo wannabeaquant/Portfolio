@@ -41,7 +41,7 @@ export default function Achievements() {
                 {w.rank}
               </div>
               <div className="font-display font-bold text-paper text-xl mb-1">{w.event}</div>
-              <div className="text-paper-muted text-sm mb-3">{w.detail}</div>
+              <div className="text-paper-dim text-base mb-3">{w.detail}</div>
               <div className="label">{w.scale}</div>
             </motion.div>
           ))}
@@ -62,7 +62,7 @@ export default function Achievements() {
               <div className="font-display font-bold text-paper text-base mb-3 leading-tight">
                 {h.title}
               </div>
-              <p className="text-paper-muted text-sm font-light leading-relaxed">{h.body}</p>
+              <p className="text-paper-dim text-[0.98rem] font-normal leading-[1.65]">{h.body}</p>
             </motion.div>
           ))}
         </div>

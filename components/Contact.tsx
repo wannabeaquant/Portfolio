@@ -45,7 +45,7 @@ export default function Contact() {
               initial={{ opacity: 0, y: 12 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.2 }}
-              className="text-paper text-2xl font-light leading-relaxed mb-8 max-w-sm"
+              className="text-paper text-2xl font-normal leading-relaxed mb-8 max-w-md"
             >
               I am open to AI engineering roles and research. Aperture takes client projects: aperturecm.in.
             </motion.p>
