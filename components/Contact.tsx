@@ -47,7 +47,7 @@ export default function Contact() {
               transition={{ delay: 0.2 }}
               className="text-paper text-2xl font-light leading-relaxed mb-8 max-w-sm"
             >
-              I am open to internships, founding-engineer roles and research. Aperture takes client projects: aperturecm.in.
+              I am open to internships, AI engineering roles and research. Aperture takes client projects: aperturecm.in.
             </motion.p>
 
             <motion.button

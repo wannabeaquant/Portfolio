@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
-const ROLES = ["FOUNDING ENGINEER", "CO-FOUNDER, APERTURE", "AGENT BUILDER", "VOICE AND WORKFLOW SYSTEMS"];
+const ROLES = ["AI ENGINEER", "CO-FOUNDER, APERTURE", "AGENT BUILDER", "VOICE AND WORKFLOW SYSTEMS"];
 
 function TickerRole() {
   const [idx, setIdx] = useState(0);

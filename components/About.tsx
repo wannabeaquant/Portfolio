@@ -33,7 +33,7 @@ export default function About() {
               transition={{ delay: 0.1, duration: 0.6 }}
               className="text-paper text-xl lg:text-2xl font-light leading-relaxed mb-6"
             >
-              I&apos;m a third-year AI and ML student at VIPS, a founding engineer at Himitsu Lab, and a co-founder of Aperture Studio.
+              I&apos;m a third-year AI and ML student at VIPS, an AI engineer at Himitsu Lab, and a co-founder of Aperture Studio.
             </motion.p>
 
             <motion.p

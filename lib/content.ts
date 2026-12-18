@@ -126,9 +126,9 @@ export const features: Feature[] = [
     media: {
       mp4: "/media/medusa.mp4",
       poster: "/media/medusa.webp",
-      alt: "Medusa tutorial step showing highlighter placement painted on the user's face next to written technique",
+      alt: "Medusa face-read screen listing read confidence for face shape, eyes, lips and tone match",
       fit: "cover",
-      caption: "Step view with overlay on the user's photo",
+      caption: "Face read, confidence per feature",
     },
     status: "PRIVATE",
   },
@@ -454,10 +454,10 @@ export const projects: Project[] = [
 export const experience = [
   {
     company: "HIMITSU LAB LIMITED",
-    role: "Founding Engineer",
+    role: "AI Engineer",
     period: "Jun 2025 — Present",
     location: "Remote / Yokohama, Japan",
-    tag: "FOUNDING MEMBER",
+    tag: "ENTERPRISE AI",
     bullets: [
       "Lead an enterprise platform that turns job briefs into deployable AI workers. Built its generation, certification and post-deployment monitoring pipelines.",
       "Built the chat and studio surface of the company's agent product: auth and history, attachments, sandbox preview, tool and search rendering, and editing for presentations and social content on three platforms.",
