@@ -1,27 +1,25 @@
-import Header from "@/components/Header";
+"use client";
+
+import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Principles from "@/components/Principles";
-import Cases from "@/components/Cases";
-import Index from "@/components/Index";
+import About from "@/components/About";
+import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
-import Recognition from "@/components/Recognition";
-import Stack from "@/components/Stack";
+import Achievements from "@/components/Achievements";
+import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main id="main">
-        <Hero />
-        <Principles />
-        <Cases />
-        <Index />
-        <Experience />
-        <Recognition />
-        <Stack />
-      </main>
+    <main>
+      <Nav />
+      <Hero />
+      <About />
+      <Projects />
+      <Experience />
+      <Achievements />
+      <Skills />
       <Contact />
-    </>
+    </main>
   );
 }
