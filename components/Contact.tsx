@@ -35,7 +35,7 @@ export default function Contact() {
             <div className="label mb-3">&ldquo;CONTACT&rdquo;</div>
             <h2 className="section-title text-paper">LET&apos;S<br />TALK</h2>
           </motion.div>
-          <div className="index-num hidden lg:block">08</div>
+          <div className="index-num hidden lg:block">09</div>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-20">

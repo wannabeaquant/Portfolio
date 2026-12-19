@@ -5,6 +5,11 @@ import { motion, useInView } from "framer-motion";
 import SectionHead from "./SectionHead";
 import { commitsByHour } from "@/lib/content";
 
+const totalCommits = commitsByHour.reduce((a, b) => a + b, 0);
+const lateShare = Math.round(
+  (commitsByHour.reduce((a, n, h) => (h >= 16 || h <= 2 ? a + n : a), 0) / totalCommits) * 100
+);
+
 const stats = [
   { value: "8.69", label: "CGPA", sub: "B.TECH AI/ML, VIPS" },
   { value: "−40%", label: "LATENCY", sub: "SERVING TIME AT HIMITSU" },
@@ -42,7 +47,7 @@ export default function About() {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="text-paper-dim text-[1.05rem] font-normal leading-[1.7] mb-5"
             >
-              At Himitsu I lead an enterprise platform that turns job briefs into certified AI workers, and a trading-research terminal. At Aperture I build voice agents, workflow software and calling platforms for clients, including one built for a 700-person BPO.
+              At Himitsu I lead an enterprise AI-worker platform and a trading-research terminal. At Aperture I build voice agents, workflow software and calling platforms for clients.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -50,7 +55,7 @@ export default function About() {
               transition={{ delay: 0.25, duration: 0.6 }}
               className="text-paper-dim text-[1.05rem] font-normal leading-[1.7] mb-10"
             >
-              Most of my work is about the part after the demo: what an agent is allowed to do, how you know it did it, and what each run costs.
+              My work is the part after the demo: what an agent may do, how you know it did it, and what each run costs.
             </motion.p>
 
             <motion.div
@@ -106,10 +111,10 @@ export default function About() {
             >
               <div className="label mb-2">&ldquo;WHEN I COMMIT&rdquo;</div>
               <div className="font-display font-bold text-paper text-xl mb-1">
-                1,314 COMMITS SINCE JUN 2025
+                {totalCommits.toLocaleString("en")} COMMITS BY HOUR OF DAY
               </div>
               <div className="text-paper-dim text-[0.95rem] font-normal leading-relaxed mb-6">
-                60% land between 4 pm and 3 am IST. Repositories that scheduled agents write to are excluded.
+                {lateShare}% land between 4 pm and 3 am IST.
               </div>
               <div
                 className="flex items-end gap-[3px] h-24"

@@ -5,35 +5,35 @@ export const profile = {
   studio: "https://aperturecm.in",
 };
 
-/** Commits under my name by hour of day (IST), June 2025 to December 2026.
- *  Excludes repositories that scheduled agents write to. 1,314 commits in total. */
-export const commitsByHour = [
-  93, 51, 55, 12, 13, 21, 25, 32, 27, 27, 52, 67, 60, 82, 45, 60, 74, 88, 107, 80, 33, 48, 60, 102,
-];
+/** Commits under my name, June 2025 to December 2026 (Dec 2026 is partial).
+ *  Excludes repositories that scheduled agents write to. */
+export const commitsByHour = [97, 51, 55, 12, 13, 21, 25, 32, 27, 27, 52, 67, 60, 82, 45, 60, 74, 88, 107, 80, 33, 48, 60, 106];
+
+export const commitsByMonth: { m: string; n: number }[] = [{"m": "2025-06", "n": 1}, {"m": "2025-07", "n": 13}, {"m": "2025-08", "n": 13}, {"m": "2025-09", "n": 16}, {"m": "2025-10", "n": 19}, {"m": "2025-11", "n": 15}, {"m": "2025-12", "n": 9}, {"m": "2026-01", "n": 49}, {"m": "2026-02", "n": 12}, {"m": "2026-03", "n": 26}, {"m": "2026-04", "n": 43}, {"m": "2026-05", "n": 157}, {"m": "2026-06", "n": 49}, {"m": "2026-07", "n": 387}, {"m": "2026-08", "n": 199}, {"m": "2026-09", "n": 66}, {"m": "2026-10", "n": 24}, {"m": "2026-11", "n": 142}, {"m": "2026-12", "n": 82}];
 
 export const principles = [
   {
     label: "RULES",
     title: "Put the rules in code",
-    body: "Chief of Staff chases a founder's team for updates over Telegram. The model reads messages and writes replies. Sending rules, quiet hours, message caps, approvals and the check that a task is finished are ordinary code. A task counts as done only when the shared link opens.",
+    body: "Chief of Staff chases a founder's team over Telegram. The model reads and writes, while quiet hours, message caps and approvals are plain code. A task is done only when its shared link opens.",
     see: "Chief of Staff, Dayline",
   },
   {
     label: "CERTIFICATION",
     title: "Certify agents before they get tools",
-    body: "At Himitsu, every generated worker sits three exams before it ships: on its tools, on its safety behaviour and on held-out cases, with a cap on revisions. A worker that can change data or systems also gets a human interview first.",
+    body: "At Himitsu, every generated worker sits three exams before it ships: tools, safety and held-out cases. A worker that can change systems also gets a human interview.",
     see: "Himitsu Lab",
   },
   {
     label: "EVIDENCE",
     title: "Mark what is unverified",
-    body: "SiteDraft turns room scans into drawing packs, and any measurement without enough evidence stays red until a designer checks it. When regex scraping turned ad-tag IDs into phone numbers on a lead list, I rebuilt the step around manual checks. Of 135 candidates, 67 ended with a verified number.",
+    body: "SiteDraft keeps any measurement without enough evidence red until a designer checks it. A lead list rebuilt around manual checks ended with 67 verified numbers out of 135.",
     see: "SiteDraft, Aperture lead pipeline",
   },
   {
     label: "COST",
     title: "Show what every model call costs",
-    body: "DegenAI pays for each market-data call on-chain, so the agent weighs a call before it makes one. In the PR review tool, a cheap router sends about two thirds of pull requests down a fixed path at roughly $0.0001 each, and saves the agent loop, $0.10 to $0.30 a run, for the hard ones.",
+    body: "DegenAI pays for each data call on-chain, so the agent weighs every call. The PR review tool sends about two thirds of pull requests down a fixed path that costs $0.0001.",
     see: "DegenAI, PR review context",
   },
 ];
@@ -58,8 +58,8 @@ export const features: Feature[] = [
     title: "APERTURE OPS",
     year: "2026",
     body: [
-      "A calling platform for BPO floors: dialer, scoped CRM, quality review, incentives and client reporting in one install. Built for a 700-person BPO and set up again for a second 24/7 floor. It has four workspaces: caller, supervisor, owner and a restricted client viewer.",
-      "Live calls run over Asterisk. Quality scoring runs after the call so it never slows a live one. When post-call scoring stalled, the cause was one shared token-rate limit: I capped scoring output at 750 tokens, made live turns fail fast, and made queued jobs release the worker on a 429 and wait for the window to drain.",
+      "A calling platform for BPO floors: dialer, scoped CRM, quality review, incentives and client reporting. Built for a 700-person BPO and set up again for a second 24/7 floor.",
+      "Quality scoring runs after the call, so it never slows a live one.",
     ],
     facts: ["23 of 23 backend tests", "3 of 3 gateway tests", "Packaged Windows app"],
     stack: ["FastAPI", "Postgres", "React", "Electron", "Asterisk"],
@@ -78,8 +78,8 @@ export const features: Feature[] = [
     title: "DAYLINE",
     year: "2026",
     body: [
-      "A desktop app for small studios. A manager assigns work by text, voice note or photo. Employees get pop-ups for the next task and the end-of-day close-out, and it works offline and syncs when the laptop is back online.",
-      "It includes an assistant with six tools. Claude Code's built-in tools are switched off, and every action goes through the same path as the UI, as the signed-in manager. It has no tool that reads chat, so it cannot leak direct messages. Plans are drafted, never applied without approval.",
+      "A desktop app for small studios. Managers assign work by text, voice note or photo, and it works offline.",
+      "Its assistant has six tools and acts only as the signed-in manager.",
     ],
     facts: ["17 integration tests", "Offline sync", "Windows and Mac"],
     stack: ["Electron", "Node", "SQLite", "Preact"],
@@ -98,8 +98,7 @@ export const features: Feature[] = [
     title: "AXIOM",
     year: "2026",
     body: [
-      "Installable AI agent kits that you own as files. A kit copies into your repo, so you edit the prompts and schemas yourself and run it with your own model key. The flagship kit reviews a release for blockers, risky files, missing tests and release notes.",
-      "A CLI and a local dashboard keep run history with the cost of every run, and replay any earlier run.",
+      "Installable AI agent kits that you own as files. Edit the prompts and schemas, run with your own model key, and replay any run with its cost.",
     ],
     facts: ["Replay and cost per run", "Bring your own model key"],
     stack: ["TypeScript", "Turborepo", "Claude Agent SDK", "Next.js"],
@@ -118,8 +117,8 @@ export const features: Feature[] = [
     title: "MEDUSA",
     year: "2026",
     body: [
-      "Upload a selfie and get a makeup tutorial built for that face. Landmarks are extracted in the browser with MediaPipe, so raw photos never reach the database. Claude reads the face, a skin tone and undertone match is chosen from the photos, and each step is painted back onto the user's own photo.",
-      "Both model flows are checked automatically and stored in Postgres: step counts per look, required and forbidden zones, skin prep first, under-eye coverage, false-lash rules. Every failed check becomes an issue row.",
+      "A makeup tutorial built for one face, from a selfie. Landmarks are read in the browser, so raw photos never reach the database.",
+      "Both model flows are scored automatically and stored in Postgres.",
     ],
     facts: ["2 server-side model flows scored", "No raw photo bytes stored"],
     stack: ["Next.js", "Claude", "MediaPipe", "Postgres"],
@@ -138,8 +137,8 @@ export const features: Feature[] = [
     title: "FOLLOW-UP DEMOS",
     year: "2026",
     body: [
-      "Interactive demos for real-estate developers. A buyer fills a lead form at 9:42 pm and the assistant replies in Hinglish on WhatsApp, asks what the sales team would ask, and books a site visit from the team's calendar. After the sale it sends instalment reminders and collects missing documents.",
-      "Each demo has a second tab, what your team sees, which shows the lead record, the visit and the voice note from the salesperson after the visit.",
+      "Demos for real-estate developers: a buyer fills a lead form at 9:42 pm, and the assistant replies in Hinglish on WhatsApp and books a site visit.",
+      "A second tab shows what the sales team sees.",
     ],
     facts: ["Hinglish and English", "Sample data in all demos"],
     stack: ["WhatsApp", "Voice notes", "CRM sync"],
@@ -158,8 +157,8 @@ export const features: Feature[] = [
     title: "PLOT TO VILLA",
     year: "2026",
     body: [
-      "A film for a residential developer that runs from an empty plot to a framed structure to the finished villa and the front door. I generated the finished house first, then edited that exact image backwards into each construction stage, and rendered each leg between two locked stills so the house never changes identity mid-shot.",
-      "The same method produced a studio brand film for a beauty founder, from a blank set to a branded shoot.",
+      "A film for a residential developer, from empty plot to finished villa. I generated the finished house first, then edited it backwards into each construction stage so the house never changes mid-shot.",
+      "The same method made a studio brand film for a beauty founder.",
     ],
     facts: ["Two films", "First-frame to last-frame legs"],
     stack: ["Veo", "Image editing", "FFmpeg"],
@@ -178,8 +177,7 @@ export const features: Feature[] = [
     title: "HINGLISH VOICE TEST",
     year: "2026",
     body: [
-      "We evaluated a Hinglish voice-agent platform against our own stack for outbound calling: 761 sessions, 579 completed, scripted callers with noise, interruptions and numbers given in pieces. The report is qualitative where the use cases differ, and it lists the limits of the harness, including a hang-up bug that ended 12 to 26% of calls early in later batches.",
-      "The platform answered about 0.6 to 0.75 s after the caller stopped on one day and about 1.4 s on another. Our stack reached a real reply about 1.7 s after, behind a filler. I also built a local voice agent on one provider whose first model token arrives in about 0.3 s.",
+      "We tested a Hinglish voice-agent platform against our own stack for outbound calling, using scripted callers with noise and interruptions. The report states the limits of the harness.",
     ],
     facts: ["761 sessions", "579 completed", "Limits stated in the report"],
     stack: ["Pipecat", "Groq", "Asterisk", "Python"],
@@ -191,8 +189,8 @@ export const features: Feature[] = [
     title: "AGENT PLATFORM",
     year: "2025 TO NOW",
     body: [
-      "An enterprise platform that turns a job brief into a certified, deployable AI worker. I lead it, and built the generation, certification and post-deployment monitoring pipelines. A worker is certified on its tools, on safety and on held-out cases before it ships.",
-      "I also lead a trading-research terminal with portfolio and risk analytics, including VaR, CVaR, stress tests and Monte Carlo runs. Moving from eight separate fetches to two batched calls and fixing four bottlenecks made it usable on live data.",
+      "An enterprise platform that turns a job brief into a certified, deployable AI worker. I lead it and built the generation, certification and monitoring pipelines.",
+      "I also lead a trading-research terminal with VaR, CVaR, stress tests and Monte Carlo.",
     ],
     facts: ["Go and React", "NATS and Postgres", "Private repositories"],
     stack: ["Go", "React", "Postgres", "NATS", "Milvus"],
@@ -503,9 +501,9 @@ export const experience = [
 ];
 
 export const wins = [
-  { rank: "1ST", event: "CODEX 2.0", detail: "1st in problem track", scale: "1500+ registrations" },
-  { rank: "2ND", event: "NEXIFY'25", detail: "2nd nationally, with FinSight", scale: "300+ teams" },
-  { rank: "TOP 10", event: "ALGOVERSE'25", detail: "Top 10 national finish", scale: "1500+ teams" },
+  { rank: "1ST", event: "CODEX 2.0", detail: "1st in problem track", scale: "1500+ registrations", pct: 0.07, top: "TOP 0.1%" },
+  { rank: "2ND", event: "NEXIFY'25", detail: "2nd nationally, with FinSight", scale: "300+ teams", pct: 0.67, top: "TOP 1%" },
+  { rank: "TOP 10", event: "ALGOVERSE'25", detail: "Top 10 national finish", scale: "1500+ teams", pct: 0.67, top: "TOP 1%" },
 ];
 
 export const honors = [

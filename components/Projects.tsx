@@ -132,7 +132,7 @@ export default function Projects() {
   return (
     <section id="projects" ref={ref} className="border-t border-rule px-8 lg:px-16 py-28">
       <div className="max-w-7xl mx-auto">
-        <SectionHead label="PROJECTS" title={<>BUILT<br />THINGS</>} index="04" inView={inView} />
+        <SectionHead label="PROJECTS" title={<>BUILT<br />THINGS</>} index="05" inView={inView} />
 
         <div className="flex items-baseline justify-between mb-4">
           <div className="label">&ldquo;SELECTED&rdquo;</div>
@@ -165,6 +165,32 @@ export default function Projects() {
               >
                 {f.label}
               </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mb-10" role="img" aria-label={`Projects by group: ${(["himitsu", "aperture", "personal"] as Group[]).map((g) => `${groupLabel[g]} ${projects.filter((p) => p.group === g).length}`).join(", ")}`}>
+          <div className="flex h-3 gap-px">
+            {(["himitsu", "aperture", "personal"] as Group[]).map((g, i) => {
+              const n = projects.filter((p) => p.group === g).length;
+              return (
+                <motion.div
+                  key={g}
+                  className={`origin-left ${i === 0 ? "bg-paper" : i === 1 ? "bg-paper-dim" : "bg-rule-bright"}`}
+                  style={{ width: `${(n / projects.length) * 100}%` }}
+                  initial={{ scaleX: 0 }}
+                  animate={inView ? { scaleX: 1 } : {}}
+                  transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                />
+              );
+            })}
+          </div>
+          <div className="flex flex-wrap mt-3 gap-x-6 gap-y-1">
+            {(["himitsu", "aperture", "personal"] as Group[]).map((g, i) => (
+              <div key={g} className="label flex items-center gap-2">
+                <span className={`w-2.5 h-2.5 ${i === 0 ? "bg-paper" : i === 1 ? "bg-paper-dim" : "bg-rule-bright"}`} />
+                {groupLabel[g]} {projects.filter((p) => p.group === g).length}
+              </div>
             ))}
           </div>
         </div>

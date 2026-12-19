@@ -2,7 +2,12 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { skills as groups } from "@/lib/content";
+import { skills as groups, projects } from "@/lib/content";
+
+const counts = new Map<string, number>();
+for (const p of projects) for (const t of p.stack) counts.set(t, (counts.get(t) ?? 0) + 1);
+const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+const topMax = top[0][1];
 
 export default function Skills() {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,7 +27,32 @@ export default function Skills() {
             <div className="label mb-3">&ldquo;SKILLS&rdquo;</div>
             <h2 className="section-title text-paper">WHAT<br />I USE</h2>
           </motion.div>
-          <div className="index-num hidden lg:block">07</div>
+          <div className="index-num hidden lg:block">08</div>
+        </div>
+
+        {/* Most used across projects */}
+        <div className="mb-16">
+          <div className="label mb-2">&ldquo;MOST USED&rdquo;</div>
+          <div className="font-display font-bold text-paper text-xl mb-6">
+            TOP 10 TECHNOLOGIES ACROSS {projects.length} PROJECTS
+          </div>
+          <div className="grid sm:grid-cols-2 gap-x-12 gap-y-3">
+            {top.map(([name, n], i) => (
+              <div key={name} className="grid grid-cols-[9.5rem_1fr_1.5rem] items-center gap-3">
+                <span className="label text-paper-dim">{name}</span>
+                <div className="h-3 bg-ink-soft">
+                  <motion.div
+                    className="h-full bg-paper origin-left"
+                    style={{ width: `${(n / topMax) * 100}%` }}
+                    initial={{ scaleX: 0 }}
+                    animate={inView ? { scaleX: 1 } : {}}
+                    transition={{ duration: 0.7, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  />
+                </div>
+                <span className="vt text-paper text-right">{n}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Skill grid */}

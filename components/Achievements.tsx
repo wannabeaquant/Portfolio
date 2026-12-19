@@ -22,7 +22,7 @@ export default function Achievements() {
             <div className="label mb-3">&ldquo;ACHIEVEMENTS&rdquo;</div>
             <h2 className="section-title text-paper">WHAT<br />I&apos;VE WON</h2>
           </motion.div>
-          <div className="index-num hidden lg:block">06</div>
+          <div className="index-num hidden lg:block">07</div>
         </div>
 
         {/* Hackathon wins — big row */}
@@ -42,7 +42,15 @@ export default function Achievements() {
               </div>
               <div className="font-display font-bold text-paper text-xl mb-1">{w.event}</div>
               <div className="text-paper-dim text-base mb-3">{w.detail}</div>
-              <div className="label">{w.scale}</div>
+              <div className="label mb-5">{w.scale}</div>
+              <div className="flex gap-px" aria-hidden="true">
+                {Array.from({ length: 100 }).map((_, c) => (
+                  <span key={c} className="h-3 flex-1 bg-rule relative overflow-hidden">
+                    {c === 0 && <span className="absolute inset-y-0 left-0 bg-paper" style={{ width: `${w.pct * 100}%` }} />}
+                  </span>
+                ))}
+              </div>
+              <div className="label mt-2">{w.top}. EACH CELL IS 1% OF THE FIELD.</div>
             </motion.div>
           ))}
         </div>

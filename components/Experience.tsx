@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { experience as experiences } from "@/lib/content";
+import Timeline from "./Timeline";
 
 export default function Experience() {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,8 +23,10 @@ export default function Experience() {
             <div className="label mb-3">&ldquo;EXPERIENCE&rdquo;</div>
             <h2 className="section-title text-paper">WHERE<br />I&apos;VE WORKED</h2>
           </motion.div>
-          <div className="index-num hidden lg:block">05</div>
+          <div className="index-num hidden lg:block">06</div>
         </div>
+
+        <Timeline inView={inView} />
 
         {/* Entries */}
         <div className="space-y-0">

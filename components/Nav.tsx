@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const links = [
   { label: "ABOUT", href: "#about" },
+  { label: "NUMBERS", href: "#numbers" },
   { label: "METHOD", href: "#method" },
   { label: "PROJECTS", href: "#projects" },
   { label: "EXPERIENCE", href: "#experience" },
@@ -67,7 +68,7 @@ export default function Nav() {
           AS
         </a>
 
-        <div className="hidden lg:flex items-center gap-9">
+        <div className="hidden lg:flex items-center gap-7">
           {links.map((l) => (
             <a
               key={l.href}

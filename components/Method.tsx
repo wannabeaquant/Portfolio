@@ -12,7 +12,7 @@ export default function Method() {
   return (
     <section id="method" ref={ref} className="border-t border-rule px-8 lg:px-16 py-28">
       <div className="max-w-7xl mx-auto">
-        <SectionHead label="METHOD" title={<>HOW I<br />BUILD</>} index="03" inView={inView} />
+        <SectionHead label="METHOD" title={<>HOW I<br />BUILD</>} index="04" inView={inView} />
 
         <div>
           {principles.map((p, i) => (
