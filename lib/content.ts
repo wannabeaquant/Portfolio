@@ -453,7 +453,7 @@ export const experience = [
   {
     company: "HIMITSU LAB LIMITED",
     role: "AI Engineer",
-    period: "Jun 2025 — Present",
+    period: "Jun 2025 to Present",
     location: "Remote / Yokohama, Japan",
     tag: "ENTERPRISE AI",
     bullets: [
@@ -468,7 +468,7 @@ export const experience = [
   {
     company: "APERTURE STUDIO",
     role: "Co-founder",
-    period: "May 2026 — Present",
+    period: "May 2026 to Present",
     location: "Gurgaon, India",
     tag: "AGENCY",
     bullets: [
@@ -480,7 +480,7 @@ export const experience = [
   {
     company: "PROJECT0 AND CAPXAI",
     role: "Product Builder",
-    period: "Jul — Dec 2025",
+    period: "Jul to Dec 2025",
     location: "Remote",
     tag: "PRODUCT",
     bullets: [
@@ -492,7 +492,7 @@ export const experience = [
   {
     company: "180 DEGREES CONSULTING, VIPS",
     role: "Core Member, R&D Tech Team",
-    period: "2025 — Present",
+    period: "2025 to Present",
     location: "Gurgaon, India",
     tag: "TECH TEAM",
     bullets: ["Built the chapter's website and support the consulting team with engineering."],

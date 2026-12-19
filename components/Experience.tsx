@@ -83,7 +83,7 @@ export default function Experience() {
           className="border-t border-rule pt-10 mt-0 grid lg:grid-cols-3 gap-10"
         >
           <div>
-            <div className="label mb-2">Aug 2024 — Aug 2028</div>
+            <div className="label mb-2">Aug 2024 to Aug 2028</div>
             <div className="font-display font-bold text-paper text-xl leading-tight">
               VIVEKANANDA INSTITUTE OF PROFESSIONAL STUDIES
             </div>
